@@ -42,7 +42,7 @@ export default function Work() {
         {/* Projects */}
         <div className="mt-2 space-y-4">
 
-          {projects.slice(0, 3).map((project, index) => {
+          {projects.slice(0, 2).map((project, index) => {
             const isEven = index % 2 === 0;
 
             return (
@@ -285,7 +285,7 @@ export default function Work() {
           </div>
 
           <div className="grid gap-4 border border-slate-600/60 md:grid-cols-2 lg:grid-cols-3">
-    {projects.slice(3).map((project, index) => (
+    {projects.slice(2, 5).map((project, index) =>  (
 
       <motion.article
         key={project.id ?? `${project.title}-${index}`}
@@ -354,7 +354,7 @@ export default function Work() {
             <div className="flex items-center gap-3">
 
               <span className="text-xs font-bold tracking-[2px] text-slate-400">
-                {String(index + 4).padStart(2, "0")}
+               {String(index + 3).padStart(2, "0")}
               </span>
 
               {project.category && (
