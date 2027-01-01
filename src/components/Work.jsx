@@ -1,9 +1,20 @@
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, BarChart3, X } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { projects } from "../data/projects";
 
 export default function Work() {
+  const [selectedProject, setSelectedProject] = useState(null);
+  const detailsDialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = detailsDialogRef.current;
+    if (selectedProject && dialog && !dialog.open) {
+      dialog.showModal();
+    }
+  }, [selectedProject]);
+
   const buttonBase =
     "inline-flex items-center gap-3 rounded-full font-semibold uppercase tracking-[1.5px] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f172a]";
   const primaryButton =
@@ -285,7 +296,7 @@ export default function Work() {
           </div>
 
           <div className="grid gap-4 border border-slate-600/60 md:grid-cols-2 lg:grid-cols-3">
-    {projects.slice(2, 5).map((project, index) =>  (
+    {projects.slice(2).map((project, index) =>  (
 
       <motion.article
         key={project.id ?? `${project.title}-${index}`}
@@ -321,6 +332,16 @@ export default function Work() {
               loading="lazy"
               decoding="async"
             />
+          ) : project.visual === "analytics" ? (
+            <div className="flex h-full flex-col justify-between bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950 p-7 sm:p-9">
+              <span className="text-xs font-semibold uppercase tracking-[3px] text-slate-400">
+                Retail decision intelligence
+              </span>
+              <BarChart3 aria-hidden="true" size={48} className="text-cyan-400" />
+              <span className="text-sm font-medium text-slate-300">
+                Sales · demand · recommendations
+              </span>
+            </div>
           ) : (
             <div className="flex h-full items-center justify-center bg-slate-900">
               <span className="text-xs uppercase tracking-[3px] text-slate-500">
@@ -437,6 +458,19 @@ export default function Work() {
               </a>
             )}
 
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${project.title} on GitHub`}
+                className={`${buttonBase} px-5 py-3 text-xs bg-cyan-500 text-slate-950 hover:bg-white hover:text-slate-950 shadow-sm shadow-slate-950/10`}
+              >
+                GitHub
+                <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
+              </a>
+            )}
+
             {project.adminLink && (
               <a
                 href={project.adminLink}
@@ -448,6 +482,18 @@ export default function Work() {
                 Admin Panel
                 <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
               </a>
+            )}
+
+            {project.longDescription && (
+              <button
+                type="button"
+                onClick={() => setSelectedProject(project)}
+                aria-label={`View details for ${project.title}`}
+                className={secondaryButton}
+              >
+                View details
+                <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
+              </button>
             )}
 
           </div>
@@ -473,7 +519,67 @@ export default function Work() {
 
 </div>
       </div>
-      
+
+      <dialog
+        ref={detailsDialogRef}
+        aria-labelledby="project-details-title"
+        aria-describedby="project-details-description"
+        onClose={() => setSelectedProject(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            event.currentTarget.close();
+          }
+        }}
+        className="m-auto w-[calc(100%-2rem)] max-w-2xl rounded-2xl border border-slate-600 bg-[#0f172a] p-0 text-white shadow-2xl backdrop:bg-slate-950/80"
+      >
+        {selectedProject && (
+          <div className="p-6 sm:p-8">
+            <div className="flex items-start justify-between gap-6">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[3px] text-cyan-400">
+                  {selectedProject.category ?? "Project details"}
+                </p>
+                <h3 id="project-details-title" className="mt-3 text-2xl font-bold sm:text-3xl">
+                  {selectedProject.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => detailsDialogRef.current?.close()}
+                aria-label="Close project details"
+                className="rounded-full border border-slate-600 p-2 text-slate-300 transition hover:border-white hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                <X aria-hidden="true" size={20} />
+              </button>
+            </div>
+
+            <p id="project-details-description" className="mt-6 text-base leading-7 text-slate-300">
+              {selectedProject.longDescription}
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-2">
+              {selectedProject.stack?.map((technology) => (
+                <span key={technology} className={badgeClasses}>
+                  {technology}
+                </span>
+              ))}
+            </div>
+
+            {selectedProject.github && (
+              <a
+                href={selectedProject.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${primaryButton} mt-7`}
+              >
+                View on GitHub
+                <ArrowUpRight aria-hidden="true" size={18} />
+              </a>
+            )}
+          </div>
+        )}
+      </dialog>
+
     </section>
   );
 }
