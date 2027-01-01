@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, BarChart3, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { projects } from "../data/projects";
 
@@ -332,16 +332,6 @@ export default function Work() {
               loading="lazy"
               decoding="async"
             />
-          ) : project.visual === "analytics" ? (
-            <div className="flex h-full flex-col justify-between bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950 p-7 sm:p-9">
-              <span className="text-xs font-semibold uppercase tracking-[3px] text-slate-400">
-                Retail decision intelligence
-              </span>
-              <BarChart3 aria-hidden="true" size={48} className="text-cyan-400" />
-              <span className="text-sm font-medium text-slate-300">
-                Sales · demand · recommendations
-              </span>
-            </div>
           ) : (
             <div className="flex h-full items-center justify-center bg-slate-900">
               <span className="text-xs uppercase tracking-[3px] text-slate-500">

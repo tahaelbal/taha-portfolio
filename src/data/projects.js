@@ -4,7 +4,8 @@ import logomindelec from "../assets/images/logmindelec.png";
 import logofrredom from "../assets/images/logofreedom.png";
 import logocliniqueerrahma from "../assets/images/logoerrahma .png";
 import ppeDetectionImage from "../assets/images/ppe-detection.png";
-import droneInspectionImage from "../assets/images/drone-inspection-crack.jpg";
+import droneInspectionImage from "../assets/images/drone-inspection.png";
+import smartCommerceImage from "../assets/images/smartcommerce-dashboard.png";
 export const projects = [
 {
   id: "ppe-detection",
@@ -27,7 +28,7 @@ export const projects = [
   longDescription:
     "Python-based drone navigation and camera processing run in a Webots industrial environment. YOLO detects cracks, leaks, corrosion, material detachment and other defects; confirmed findings are tracked and saved with annotated evidence and flight position in SQLite, where a local React gallery presents inspection captures.",
   image: droneInspectionImage,
-  alt: "Autonomous inspection drone camera view with a detected building crack",
+  alt: "Autonomous inspection drone flying above industrial facilities",
   github: "https://github.com/Ettayeb03/Autonomous-Drone-Inspection",
   stack: ["Python", "YOLO", "OpenCV", "Webots", "SQLite", "React"],
 },
@@ -39,7 +40,8 @@ export const projects = [
     "A local decision-support platform for online retail, combining sales analytics, customer insights, demand forecasts and live operations monitoring.",
   longDescription:
     "The platform processes retail data with Spark RDDs, DataFrames, Spark SQL and Structured Streaming. PySpark MLlib supports customer segmentation, recommendations and demand forecasting, while a Scala GraphX module analyzes co-purchases and PageRank. Streamlit dashboards surface sales, alerts and live monitoring, with Parquet storage and PostgreSQL or SQLite support.",
-  visual: "analytics",
+  image: smartCommerceImage,
+  alt: "SmartCommerce dashboard showing retail sales, support metrics and visitor locations",
   stack: ["Python", "PySpark", "MLlib", "Structured Streaming", "Scala GraphX", "Streamlit", "PostgreSQL", "Parquet"],
 },
   {
